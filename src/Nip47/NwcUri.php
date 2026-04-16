@@ -96,7 +96,7 @@ class NwcUri implements NwcUriInterface
         // Handle multiple relays
         $relays = $params['relay'];
         foreach ($relays as $relay) {
-            if (!filter_var($relay, FILTER_VALIDATE_URL) || !str_starts_with($relay, 'wss://')) {
+            if (!filter_var($relay, FILTER_VALIDATE_URL) || (!str_starts_with($relay, 'wss://') && !str_starts_with($relay, 'ws://'))) {
                 throw new InvalidUriException("Invalid relay URL: $relay");
             }
         }
@@ -192,7 +192,7 @@ class NwcUri implements NwcUriInterface
 
         // Add relays
         foreach ($relays as $relay) {
-            if (!filter_var($relay, FILTER_VALIDATE_URL) || !str_starts_with($relay, 'wss://')) {
+            if (!filter_var($relay, FILTER_VALIDATE_URL) || (!str_starts_with($relay, 'wss://') && !str_starts_with($relay, 'ws://'))) {
                 throw new InvalidUriException("Invalid relay URL: $relay");
             }
             $queryParts[] = 'relay=' . urlencode($relay);
